@@ -43,7 +43,7 @@ header h1{font-size:clamp(32px,5vw,46px);margin-bottom:14px}
 <header><div class="wrap">
   <div class="kicker">Independent research project</div>
   <h1>Real-Time Blood Glucose Forecasting System</h1>
-  <div class="meta"><span>Renad Elazhary</span><span>November 2026 – present</span><span class="status">In active development</span></div>
+  <div class="meta"><span>Renad Elazhary</span><span class="status">In active development</span></div>
   <div class="abs">
     <h2>Abstract</h2>
     <p>This project builds an end-to-end system that forecasts blood glucose 30 and 60 minutes ahead using real continuous glucose monitor (CGM) and insulin pump data. A physiology-based baseline is combined with a scikit-learn model trained on about 23,000 CGM readings plus insulin and carbohydrate events. In a 90-day backtest, the model reduced root-mean-square error (RMSE) by roughly 18–19% compared with a persistence baseline that assumes glucose stays constant. I then deployed the system and evaluated it on one week of live predictions (685 forecasts). Live, the model flagged every high-glucose episode it had enough data to evaluate before it began, but its overall error did not yet beat the baseline. The gap between offline and live performance points to specific failure modes I am now addressing.</p>
