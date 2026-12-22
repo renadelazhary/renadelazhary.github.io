@@ -3,15 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Renad Elazhary — Research</title>
+<title>Renad Elazhary</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: formal, restrained — an academic project page a research reviewer trusts at a glance
-   IDEA: a research paper's first page: title, abstract, Figure 1, then sections
-   PICTURE: Figure 1, the real RMSE comparison, drawn as a clean grouped bar chart
-   COLOUR and TYPE: white, near-black ink, one deep slate-blue accent; Source Serif 4 headings + Inter body
-   LAYOUT: narrow reading column, numbered sections divided by hairline rules, quiet footer */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121518);--ink:light-dark(#16191c,#e9ecef);--mute:light-dark(#555d64,#a4adb4);--acc:light-dark(#1f4e79,#7fb0dc);--base:light-dark(#b9c1c8,#4b545c);--rule:light-dark(#dde2e6,#2b3136);--soft:light-dark(#f5f7f9,#181c20)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,147 +24,57 @@ nav{border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
 nav b{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px}
 nav .l{display:flex;flex-wrap:wrap;gap:20px}nav .l a{color:var(--mute);text-decoration:none;font-size:15px;padding:10px 0}nav .l a:hover{color:var(--ink)}
-header{padding:clamp(36px,6vw,72px) 0 8px}
+header{padding:clamp(40px,7vw,84px) 0 clamp(28px,4vw,44px)}
 .kicker{font-size:14px;color:var(--mute);margin-bottom:12px}
-header h1{font-size:clamp(32px,5vw,46px);margin-bottom:14px}
-.meta{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;color:var(--mute);margin-bottom:26px}
-.meta span{white-space:nowrap}
-.status{color:var(--acc);font-weight:500}
-.abs{border-left:2px solid var(--acc);padding:4px 0 4px 18px;margin:0 0 30px}
-.abs h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;margin-bottom:6px}
-.abs p{margin:0}
+header h1{font-size:clamp(36px,6vw,54px);margin-bottom:18px}
+header p{max-width:62ch;font-size:17.5px;color:var(--mute);margin:0}
 </style>
-<nav><div class="wrap"><b>Renad Elazhary</b><div class="l"><a href="#results">Backtest</a><a href="#live">Live results</a><a href="#methods">Methods</a><a href="#deployment">Deployment</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Renad Elazhary</b><div class="l"><a href="glucose.html">Glucose forecasting</a><a href="pump.html">Syringe pump</a><a href="#contact">Contact</a></div></div></nav>
 <header><div class="wrap">
-  <div class="kicker">Independent research project</div>
-  <h1>Real-Time Blood Glucose Forecasting System</h1>
-  <div class="meta"><span>Renad Elazhary</span><span class="status">In active development</span></div>
-  <div class="abs">
-    <h2>Abstract</h2>
-    <p>This project builds an end-to-end system that forecasts blood glucose 30 and 60 minutes ahead using real continuous glucose monitor (CGM) and insulin pump data. A physiology-based baseline is combined with a scikit-learn model trained on about 23,000 CGM readings plus insulin and carbohydrate events. In a 90-day backtest, the model reduced root-mean-square error (RMSE) by roughly 18–19% compared with a persistence baseline that assumes glucose stays constant. I then deployed the system and evaluated it on one week of live predictions (685 forecasts). Live, the model flagged every high-glucose episode it had enough data to evaluate before it began, but its overall error did not yet beat the baseline. The gap between offline and live performance points to specific failure modes I am now addressing.</p>
-  </div>
-  <div class="hl">
-    <div><b>~23,000</b><span>CGM readings in the training pipeline</span></div>
-    <div><b>18–19%</b><span>lower error than baseline in a 90-day backtest</span></div>
-    <div><b>9 of 9</b><span>evaluable live high episodes flagged in advance</span></div>
-    <div><b>85%</b><span>of live high alerts were correct</span></div>
-  </div>
+  <div class="kicker">Bioengineering · University of Washington</div>
+  <h1>Renad Elazhary</h1>
+  <p>Independent projects in health data and instrumentation. Each one is written up with the measurements it actually produced, including the results that did not go the way I expected.</p>
 </div></header>
-<style>
-.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:34px}
-.hl div{padding:16px 14px 14px 0}
-.hl div+div{padding-left:14px;border-left:1px solid var(--rule)}
-.hl b{display:block;font-family:"Source Serif 4",serif;font-size:clamp(26px,3.4vw,32px);font-weight:600;line-height:1.1;white-space:nowrap;color:var(--acc)}
-.hl span{display:block;font-size:14px;color:var(--mute);margin-top:4px;line-height:1.4}
-@media(max-width:700px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}.hl div:nth-child(3){padding-left:0;border-left:0}.hl div:nth-child(n+3){border-top:1px solid var(--rule)}}
-</style>
 
 <style>
-section{padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--rule)}
-section h2{font-size:clamp(24px,3vw,30px);margin-bottom:18px}
-.num{color:var(--mute);font-weight:500;margin-right:10px}
-figure{margin:6px 0 0;background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:22px 22px 16px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mute);margin-bottom:12px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
-.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-figcaption{font-size:14px;color:var(--mute);margin-top:12px}
-figcaption b{color:var(--ink);font-weight:600}
-table{width:100%;border-collapse:collapse;margin-top:24px;font-size:15.5px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{font-weight:600;font-size:14px;color:var(--mute)}
-td.g{color:var(--acc);font-weight:600}
-.scroll{overflow-x:auto}
+section{padding:0 0 clamp(36px,5vw,60px);border-top:1px solid var(--rule)}
+section>.wrap>h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;color:var(--mute);padding-top:clamp(26px,3.5vw,38px);margin-bottom:6px}
+.projects{display:grid;gap:0}
+.card{display:block;text-decoration:none;color:inherit;padding:26px 0;border-bottom:1px solid var(--rule)}
+.card:last-child{border-bottom:0}
+.card:hover h3{color:var(--acc)}
+.card .top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:8px}
+.card h3{font-size:clamp(22px,2.6vw,27px);transition:color .15s}
+.card .st{font-size:14px;color:var(--acc);font-weight:500;white-space:nowrap}
+.card p{margin:0 0 12px;color:var(--mute);max-width:66ch}
+.card .sk{display:flex;flex-wrap:wrap;gap:7px}
+.card .sk span{border:1px solid var(--rule);border-radius:4px;padding:3px 9px;font-size:13.5px;color:var(--mute)}
+.card .go{font-size:15px;color:var(--acc);font-weight:500;margin-top:12px;display:inline-block}
 </style>
-<section id="results"><div class="wrap">
-  <h2><span class="num">1</span>Offline results: 90-day backtest</h2>
-  <p>Forecast accuracy was measured over a 90-day backtest on historical device data and compared with a persistence baseline (glucose stays at its current value), the standard reference for short-term glucose forecasting.</p>
-  <figure>
-    <div class="legend"><span><i style="background:var(--base)"></i>Persistence baseline</span><span><i style="background:var(--acc)"></i>This model</span></div>
-    <div class="fig" id="chart"></div>
-    <figcaption><b>Figure 1.</b> Forecast error (RMSE, mg/dL) at each prediction horizon. Lower is better.</figcaption>
-  </figure>
-  <div class="scroll"><table>
-    <thead><tr><th>Horizon</th><th>Baseline RMSE</th><th>Model RMSE</th><th>Reduction</th></tr></thead>
-    <tbody id="tbl"></tbody>
-  </table></div>
-</div></section>
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="projects">
 
-<style>
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:8px}
-.cols h3{font-size:18px;margin-bottom:4px}
-.cols table{margin-top:8px}
-td.w{color:var(--mute)}
-.take{background:var(--soft);border:1px solid var(--rule);border-radius:6px;padding:18px 20px;margin-top:26px}
-.take h3{font-size:18px;margin-bottom:8px}.take p:last-child{margin:0}
-@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="live"><div class="wrap">
-  <h2><span class="num">2</span>Live evaluation: one week in deployment</h2>
-  <p>From November 27 to December 4, 2026, the deployed system made 685 real-time forecasts from live Dexcom Share data. I scored each one against the reading actually observed 30 or 60 minutes later, excluding readings at the sensor's 400 mg/dL ceiling.</p>
-  <div class="cols">
-    <div>
-      <h3>Forecast error</h3>
-      <div class="scroll"><table>
-        <thead><tr><th>Horizon</th><th>Model RMSE</th><th>Baseline RMSE</th><th>Within 20%</th></tr></thead>
-        <tbody>
-          <tr><td>30 minutes</td><td>34.8</td><td>34.2</td><td>77%</td></tr>
-          <tr><td>60 minutes</td><td>58.8</td><td>54.6</td><td>49%</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-    <div>
-      <h3>Alerts</h3>
-      <div class="scroll"><table>
-        <thead><tr><th>Alert type</th><th>Correct within 1 h</th><th>Episodes caught*</th></tr></thead>
-        <tbody>
-          <tr><td>High (&gt;250)</td><td class="g">85% (124/146)</td><td class="g">9 of 9</td></tr>
-          <tr><td>Low (&lt;70)</td><td class="w">26% (8/31)</td><td class="w">1 of 1</td></tr>
-        </tbody>
-      </table></div>
-      <p style="font-size:14px;color:var(--mute);margin-top:8px">*Episodes with enough data in the hour before onset to evaluate. Alerted within the preceding hour.</p>
-    </div>
-  </div>
-  <div class="take">
-    <h3>What the live data showed</h3>
-    <p>The live model was unbiased on average (mean error −1.5 mg/dL) and its high alerts were reliable and early. However, the 18–19% offline gain did not carry over: live RMSE was roughly equal to the baseline at 30 minutes and slightly worse at 60 minutes. The errors came mainly from overshoot. During fast drops, the model often extrapolated to very low values that did not occur, which produced most of the false low alerts. Identifying this gap between backtest and deployment was one of the most useful results of the project.</p>
-  </div>
-</div></section>
+    <a class="card" href="glucose.html">
+      <div class="top">
+        <h3>Real-Time Blood Glucose Forecasting System</h3>
+        <span class="st">In active development</span>
+      </div>
+      <p>Forecasts blood glucose 30 and 60 minutes ahead from continuous glucose monitor and insulin pump data. A physiology-based baseline combined with a scikit-learn model reduced error by 18&ndash;19% in a 90-day backtest; a week of live deployment showed where that gain did not carry over, and why.</p>
+      <div class="sk"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Time-series analysis</span><span>Model evaluation</span></div>
+      <span class="go">Read the write-up &rarr;</span>
+    </a>
 
-<style>
-ol.m{margin:0;padding:0;list-style:none;display:grid;gap:18px}
-ol.m li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:18px}
-ol.m h3{font-size:18px}
-ol.m p{margin:0;color:var(--ink)}
-@media(max-width:620px){ol.m li{grid-template-columns:minmax(0,1fr);gap:4px}}
-</style>
-<section id="methods"><div class="wrap">
-  <h2><span class="num">3</span>Methods</h2>
-  <ol class="m">
-    <li><h3>Data</h3><p>A Python and pandas pipeline imports Glooko and Dexcom exports, about 23,000 CGM readings plus insulin and carbohydrate events, and aligns them on a common time base.</p></li>
-    <li><h3>Features</h3><p>Time-series features are engineered from recent glucose history together with insulin and carbohydrate events.</p></li>
-    <li><h3>Model</h3><p>A physiology-based baseline is combined with a scikit-learn model to produce forecasts at 30 and 60 minutes.</p></li>
-    <li><h3>Evaluation</h3><p>Performance is measured by RMSE over a 90-day backtest against a persistence baseline.</p></li>
-  </ol>
-</div></section>
+    <a class="card" href="pump.html">
+      <div class="top">
+        <h3>Closed-Loop Syringe Pump: Control and Verification</h3>
+        <span class="st">Specification complete &middot; build begins December 2026</span>
+      </div>
+      <p>A bench apparatus for closed-loop fluid control, specified before it is built. A stepper-driven syringe pump doses into a stirred beaker while a conductivity sensor reads the result, with eight requirements each carrying the measurement that decides whether it passes.</p>
+      <div class="sk"><span>CAD</span><span>Arduino</span><span>PI control</span><span>Sensor calibration</span><span>Gravimetric validation</span></div>
+      <span class="go">Read the specification &rarr;</span>
+    </a>
 
-<style>
-ul.d{margin:0 0 6px;padding-left:1.15em}ul.d li{margin-bottom:10px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:8px}
-.two h3{font-size:18px;margin-bottom:10px}
-.sk{display:flex;flex-wrap:wrap;gap:8px}.sk span{border:1px solid var(--rule);border-radius:4px;padding:4px 10px;font-size:14.5px}
-@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="deployment"><div class="wrap">
-  <h2><span class="num">4</span>Deployment and next steps</h2>
-  <ul class="d">
-    <li>Streams live readings through Dexcom Share and flags predicted highs and lows on a local web dashboard and desktop widget.</li>
-    <li>Tracks real-world accuracy weekly, including which highs and lows were caught or missed.</li>
-    <li>Imports new data automatically and retrains the model nightly.</li>
-  </ul>
-  <div class="two">
-    <div><h3>Tools and skills</h3><div class="sk"><span>Python</span><span>pandas</span><span>scikit-learn</span><span>Machine learning</span><span>Time-series analysis</span><span>Model evaluation</span><span>Data pipelines</span></div></div>
-    <div><h3>Next steps</h3><ul class="d" style="margin:0"><li>Damp the forecast during rapid drops to reduce false low alerts.</li><li>Close the backtest-to-live gap, starting at the 60-minute horizon.</li><li>Evaluate on a rolling, time-ordered split that matches live conditions.</li></ul></div>
   </div>
 </div></section>
 
@@ -180,34 +85,9 @@ footer h2{font-size:24px;margin-bottom:10px}
 </style>
 <footer id="contact"><div class="wrap">
   <h2>Contact</h2>
-  <p>Renad Elazhary · Interested in research internships in machine learning and health data.</p>
+  <p>Interested in internships in health data, medical devices and instrumentation.</p>
   <a class="btn" href="https://www.linkedin.com/in/renad-elazhary-362a49281/">LinkedIn profile</a>
 </div></footer>
 
-<script>
-{
-const R=[{h:"30 minutes",b:37.8,m:31.0},{h:"60 minutes",b:64.0,m:51.8}];
-document.getElementById('tbl').innerHTML=R.map(r=>`<tr><td>${r.h}</td><td>${r.b.toFixed(1)}</td><td>${r.m.toFixed(1)}</td><td class="g">${((1-r.m/r.b)*100).toFixed(1)}%</td></tr>`).join('');
-const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
-document.getElementById('chart').appendChild(s);
-const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const L=W<480?34:44,T=16,B=34,Rr=8,ih=H-T-B,iw=W-L-Rr,max=70,y=v=>T+ih-(v/max)*ih;
-  let g='';
-  for(let v=0;v<=70;v+=10){g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4}" font-size="12" fill="var(--mute)" text-anchor="end">${v}</text>`}
-  const gw=iw/R.length,bw=Math.min(72,gw*0.28);
-  R.forEach((r,i)=>{
-    const cx=L+gw*i+gw/2;
-    [[r.b,'var(--base)',-1],[r.m,'var(--acc)',1]].forEach(([v,c,d])=>{
-      const x=cx+(d<0?-bw-4:4);
-      g+=`<rect x="${x}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" fill="${c}" rx="2"/><text x="${x+bw/2}" y="${y(v)-7}" font-size="13" font-weight="600" fill="var(--ink)" text-anchor="middle">${v.toFixed(1)}</text>`;
-    });
-    g+=`<text x="${cx}" y="${H-10}" font-size="13" fill="var(--mute)" text-anchor="middle">${r.h}</text>`;
-  });
-  s.innerHTML=g;
-};
-const ro=new ResizeObserver(draw);ro.observe(s);
-}
-</script>
 </body>
 </html>
